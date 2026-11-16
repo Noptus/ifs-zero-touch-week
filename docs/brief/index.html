@@ -1,242 +1,120 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Zero-Touch Week | Architecture Brief</title><link rel="stylesheet" href="brief.css"></head>
+<head>
+  <meta charset="utf-8">
+  <title>Zero-Touch Week | Architecture Brief</title>
+  <link rel="stylesheet" href="brief.css">
+</head>
 <body>
 <section class="page cover">
-  <p class="kicker">Independent architecture proposal · 2026</p>
+  <p class="kicker">Independent architecture proposal for IFS Cloud</p>
   <h1>Zero-Touch<br><em>Week.</em></h1>
-  <p class="subtitle">Timesheets and expenses from existing evidence.</p>
-  <p class="lead">Two workflows for IFS Cloud field teams. Use work signals to draft time and receipt photos to draft expenses. Ask people to confirm drafts and resolve exceptions.</p>
-  <svg viewBox="0 0 680 302" role="img" aria-label="Evidence flows from site signals through reconstruction and human review before IFS Cloud posting">
-    <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#392e40" stroke-width="1"/></pattern><marker id="cover-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0l6 3-6 3" fill="none" stroke="#73e7b0"/></marker></defs>
-    <rect x=".5" y=".5" width="679" height="301" rx="12" fill="url(#grid)" stroke="#594962"/>
-    <g fill="none" stroke="#73e7b0" stroke-width="2" marker-end="url(#cover-arrow)"><path d="M158 144h40"/><path d="M323 144h40"/><path d="M488 144h40"/></g>
-    <g stroke="#73e7b0" fill="#211a28"><rect x="35" y="93" width="123" height="102" rx="8"/><rect x="200" y="93" width="123" height="102" rx="8"/><rect x="365" y="93" width="123" height="102" rx="8"/><rect x="530" y="93" width="116" height="102" rx="8"/></g>
-    <g fill="none" stroke="#73e7b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M75 131h11l6-11 7 21 7-10h12"/><path d="M246 121h30m-30 10h23m-23 10h16"/><path d="M412 131l9 8 19-20"/><path d="M578 140v-16l10-5 10 5v16h-20m7-8h6"/></g>
-    <g fill="#f2edf3" font-family="Inter, sans-serif" font-size="13" text-anchor="middle" font-weight="650"><text x="96" y="166">Capture</text><text x="261" y="166">Draft</text><text x="426" y="166">Confirm / review</text><text x="588" y="166">IFS Cloud</text></g>
-    <g fill="#c9becf" font-family="Inter, sans-serif" font-size="11" text-anchor="middle"><text x="96" y="181">Signals + receipts</text><text x="261" y="181">Rules + evidence</text><text x="426" y="181">One tap or exception</text><text x="588" y="181">ERP receipt</text></g>
-    <text x="35" y="45" fill="#86e6b7" font-size="12" font-family="monospace">EVIDENCE → DRAFT → APPROVAL → POSTING</text>
-    <text x="35" y="260" fill="#c9becf" font-size="12" font-family="monospace">TIMESHEETS + EXPENSES / ONE-SITE PILOT</text>
-  </svg>
-  <div class="cover-links"><span>Technical architecture brief · v1.2</span><a href="https://noptus.github.io/ifs-zero-touch-week/">Open the interactive showcase</a></div>
+  <p class="subtitle">Timesheets and work expenses</p>
+  <p class="lead">Prepare drafts from work orders, camera events and receipts. Give employees a quick way to confirm the details and route exceptions to the people who can resolve them.</p>
+  <div class="columns cover-workflows">
+    <article class="card">
+      <h3>Timesheets</h3>
+      <p>Sample frames on site. Run YOLO26n and tracking in Azure. Use entry and exit events alongside work orders and check-ins to support a draft timesheet.</p>
+      <a href="https://noptus.github.io/ifs-zero-touch-week/">Open the timesheet demo</a>
+    </article>
+    <article class="card">
+      <h3>Expenses</h3>
+      <p>Extract receipt lines and apply eligibility, price and confidence thresholds. Reserve eligible amounts against a $500 USD reimbursement limit per employee per calendar month.</p>
+      <a href="https://noptus.github.io/ifs-zero-touch-week/expenses/">Open the expense demo</a>
+    </article>
+  </div>
+  <p class="cover-note">The demos illustrate confirmation and review. This brief specifies the proposed cloud processing and IFS Cloud integration.</p>
   <footer class="footer">Zero-Touch Week · Technical architecture brief</footer>
 </section>
 
 <section class="page">
-  <p class="kicker">Customer outcomes</p>
-  <h2>Less field administration.</h2>
-  <p class="lead">Use work signals and receipt photos to prepare drafts. Measure staff time, exception load and the delay from approval to posting against the customer’s current workflow.</p>
-  <div class="columns">
-    <article class="card"><h3>Time tolerance</h3><p>For each worker-day, compare pre-edit draft and approved reportable minutes. An absolute difference of 30 minutes or less meets the pilot target.</p></article>
-    <article class="card"><h3>Activity codes</h3><p>Travel, work, waiting and break are illustrative. Each tenant maps permitted activity and pay codes under a versioned policy.</p></article>
-  </div>
-  <h3>How to measure the customer benefit</h3>
-  <table><thead><tr><th>Role</th><th>Customer benefit</th><th>Measure against baseline</th></tr></thead><tbody>
-    <tr><td>Worker</td><td>Confirm a prepared shift or itemized receipt.</td><td>Active entry minutes, including corrections.</td></tr>
-    <tr><td>Approver</td><td>Start with gaps, outliers and unclear evidence.</td><td>Review time and share needing follow-up.</td></tr>
-    <tr><td>Finance</td><td>Track approved labor and committed expense to posting.</td><td>Allocation accuracy and acknowledgment delay.</td></tr>
-  </tbody></table>
-  <h3>Evidence boundaries</h3>
-  <p>An assigned six-hour order and seven hours of site presence support a possible allocation. Work completion comes from a validated status event, operational record or human confirmation. Camera observations represent crossings of people in a zone. Named identity requires a separately authorized check-in or badge source.</p>
-  <div class="callout"><p><strong>Product principle.</strong> Automate data capture, not accountability. Missing evidence stays visible. A policy engine flags possible breaks or overtime and leaves any correction to an authorized person.</p></div>
-  <h3>First scope</h3>
-  <p>Start with one team and redacted examples. Agree on the current policy, baseline and sandbox destination before implementation. See the <a href="https://github.com/Noptus/ifs-zero-touch-week/blob/main/docs/product/timesheet-requirements.md">timesheet requirements</a> and <a href="https://github.com/Noptus/ifs-zero-touch-week/blob/main/docs/product/expense-requirements.md">expense requirements</a> for acceptance checks.</p>
-  <footer class="footer">Zero-Touch Week · Business context</footer>
-</section>
-
-<section class="page">
-  <p class="kicker">Reference architecture</p>
-  <h2>Separate evidence, decisions and posting.</h2>
-  <p class="lead">Kairos/Nexus owns draft revisions and processing state. IFS Cloud F1 owns the authoritative approved time and expense transactions.</p>
+  <p class="kicker">Timesheets · Architecture</p>
+  <h2>Camera processing in Azure</h2>
+  <p class="lead">The on-site gateway samples frames at entrances and exits. Azure runs person detection and tracking and keeps selected images for authorized review.</p>
   <figure class="diagram">
-    <svg viewBox="0 0 660 277" role="img" aria-label="Fleet architecture with edge and IFS signals flowing through secure ingestion and Kafka to Go reconstruction, approval and IFS">
-      <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0l6 3-6 3" fill="none" stroke="#76548c"/></marker></defs>
-      <g stroke="#76548c" stroke-width="1.6" fill="none" marker-end="url(#arrow)"><path d="M144 48h37v26h26"/><path d="M144 110h37V84h26"/><path d="M337 79h29"/><path d="M487 79h23"/><path d="M574 104v43"/><path d="M510 173h-27"/><path d="M363 173h-26"/><path d="M210 173h-44"/><path d="M639 79h12v153H485" stroke-dasharray="4 3"/><path d="M270 198v34h90" stroke-dasharray="4 3"/></g>
-      <g fill="#f1eaf5" stroke="#b49dc1"><rect x="14" y="24" width="130" height="48" rx="6"/><rect x="14" y="86" width="130" height="48" rx="6"/><rect x="207" y="55" width="130" height="49" rx="6"/><rect x="366" y="55" width="121" height="49" rx="6"/><rect x="510" y="55" width="129" height="49" rx="6"/><rect x="510" y="148" width="129" height="50" rx="6"/><rect x="363" y="148" width="120" height="50" rx="6"/><rect x="207" y="148" width="130" height="50" rx="6"/><rect x="36" y="148" width="130" height="50" rx="6"/><rect x="360" y="212" width="126" height="44" rx="6"/></g>
-      <g fill="#2b2031" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" font-weight="650"><text x="79" y="44">Optional site CV</text><text x="79" y="106">Operational signals</text><text x="272" y="75">Authenticated ingress</text><text x="426" y="75">Kafka</text><text x="575" y="75">Reconstruct</text><text x="575" y="168">Validate &amp; draft</text><text x="423" y="168">React review</text><text x="272" y="168">Writeback adapter</text><text x="101" y="168">IFS Cloud F1</text><text x="423" y="230">Owned state</text></g>
-      <g fill="#605568" font-family="Inter, sans-serif" font-size="10" text-anchor="middle"><text x="79" y="59">Python edge + spool</text><text x="79" y="121">IFS + authorized check-in</text><text x="272" y="91">Nexus gateway / Go</text><text x="426" y="91">Replayable streams</text><text x="575" y="91">Go + optional Python</text><text x="575" y="184">Go policy engine</text><text x="423" y="184">Worker + manager</text><text x="272" y="184">Approval outbox</text><text x="101" y="184">OData / acknowledgment</text><text x="423" y="245">PostgreSQL + Blob</text></g>
-    </svg>
-    <figcaption>Solid arrows show the decision flow. Dashed lines link components to application-owned state. Confirm platform boundaries and gateway capabilities with the IFS owners.</figcaption>
+    <ol class="flow" aria-label="Timesheet processing sequence">
+      <li><strong>Sample frames</strong><span>Camera → FFmpeg gateway</span></li>
+      <li><strong>Stage and queue</strong><span>Blob Storage + Service Bus</span></li>
+      <li><strong>Detect and track</strong><span>YOLO26n on AKS</span></li>
+      <li><strong>Draft and review</strong><span>App Service + PostgreSQL</span></li>
+    </ol>
+    <figcaption>The draft service combines crossing events with work orders and authorized check-ins. A manager approves the revision before the IFS Cloud adapter submits it.</figcaption>
   </figure>
-  <div class="columns">
-    <article class="card"><h3>One-site pilot</h3><p>Single Go deployment and a PostgreSQL outbox, a React review UI, authorized check-ins and a supported IFS test feed. Run in shadow mode. Optional vision sits on a separate edge box after approval.</p></article>
-    <article class="card"><h3>Regional fleet</h3><p>Partition Kafka streams and scale Go consumers independently on Azure. Use AKS when operating needs justify it. Run Python inference in isolated workloads with separate capacity and model release controls.</p></article>
-  </div>
-  <h3>Observe what the worker sees</h3>
-  <p>Use OpenTelemetry across ingestion, replay, review and writeback. Export bounded-cardinality metrics to Prometheus/Grafana or Azure Monitor. Alert on stale evidence, consumer lag, spool age, draft delay and unacknowledged ERP transactions. Keep personal fields out of logs and labels.</p>
-  <footer class="footer">Zero-Touch Week · Reference architecture</footer>
+  <table><thead><tr><th scope="col">Component</th><th scope="col">Responsibility</th></tr></thead><tbody>
+    <tr><td>Site gateway</td><td>Decode the camera stream with FFmpeg, mask areas outside the entrance zone, timestamp sampled frames in UTC and buffer briefly during disconnects. Send batches over TLS to an authenticated intake API.</td></tr>
+    <tr><td>Azure Blob Storage + Service Bus</td><td>Write sampled frames to private staging storage. Queue references under a session keyed by tenant, site and camera so workers process each camera in order.</td></tr>
+    <tr><td>Azure Kubernetes Service</td><td>Run Python workers with YOLO26n exported to ONNX. Track people within each camera, detect zone crossings and publish entry or exit events. Benchmark CPU throughput and event latency before sizing GPU nodes.</td></tr>
+    <tr><td>Private evidence storage</td><td>Save one representative frame for each accepted crossing or a short set for a flagged exception in a separate Blob container. Link each image to its event and apply an agreed expiry. Delete staged frames after processing and expire abandoned batches.</td></tr>
+    <tr><td>App Service + Azure Database for PostgreSQL</td><td>Store events, draft revisions, evidence references and approvals. The React app displays the draft and exceptions. The Node.js API manages review and the IFS Cloud adapter.</td></tr>
+  </tbody></table>
+  <div class="callout"><p><strong>Employee attribution.</strong> Each crossing event carries a camera, zone, direction and timestamp. Work orders, authorized check-ins and worker confirmation establish who did the work and which hours are reportable.</p></div>
+  <p class="source-links"><a href="https://docs.ultralytics.com/integrations/onnx">YOLO26 ONNX runtime</a><a href="https://learn.microsoft.com/en-us/azure/aks/use-nvidia-gpu">AKS GPU nodes</a><a href="https://learn.microsoft.com/en-us/azure/service-bus-messaging/message-sessions">Service Bus sessions</a></p>
+  <footer class="footer">Zero-Touch Week · Timesheets architecture</footer>
 </section>
 
 <section class="page">
-  <p class="kicker">Edge vision</p>
-  <h2>Keep video near the gate.</h2>
-  <p class="lead">Enable only at approved entrance and exit zones. Run a camera-free baseline first and measure incremental value before retaining this capability.</p>
+  <p class="kicker">Timesheets · Developer implementation</p>
+  <h2>From a frame to approved time</h2>
+  <ol class="implementation">
+    <li><strong>Define the intake contract.</strong> Send a batch ID, camera ID, stream epoch, sequence numbers and capture timestamps. Bind tenant and site to the gateway identity. Persist the batch and its queue intent before acknowledging it.</li>
+    <li><strong>Recover tracking safely.</strong> Process frames in capture order within each camera, with a bounded wait for missing sequences. Treat duplicate frames as no-ops. Persist the sequence checkpoint and event IDs, and reset tracks after a stream restart or prolonged gap. Generate a crossing only when a track passes through the configured zone boundary.</li>
+    <li><strong>Build the draft.</strong> Combine crossings with IFS assignment and status events and authorized check-ins. Flag ambiguous attribution, gaps, overlaps and conflicting work orders. Keep stable evidence references, rule versions and source timestamps on each proposed interval.</li>
+    <li><strong>Approve and reconcile.</strong> Lock the approved revision and write a posting intent to PostgreSQL in the same transaction. Post with a stable external reference through the supported IFS projection. Record the IFS acknowledgment or reconcile an uncertain response by reference before retrying.</li>
+  </ol>
+  <table><thead><tr><th scope="col">Acceptance check</th><th scope="col">Expected behavior</th></tr></thead><tbody>
+    <tr><td>Ordered and repeated input</td><td>Replaying a batch does not create another crossing. A missing or late frame produces a gap flag or a documented correction.</td></tr>
+    <tr><td>Evidence access and expiry</td><td>An authorized reviewer can open a retained frame from its event. Cross-tenant access is denied. Expired images are removed and the audit record shows expiry.</td></tr>
+    <tr><td>Time accuracy</td><td>Compare pre-edit draft and approved reportable totals for the same worker-day. A 7h 50m draft and 8h 15m approved total differ by 25 minutes, within the proposed 30-minute tolerance. Report missing drafts and interval errors separately.</td></tr>
+    <tr><td>Lost IFS response</td><td>Simulate a timeout after IFS accepts a record. Reconciliation finds the prior submission or routes it to an operator.</td></tr>
+  </tbody></table>
+  <h3>Size the camera path from measured data</h3>
+  <p>Two cameras sampled at 2 frames per second for 8 hours produce 115,200 frames. Measure upload volume, event latency and missed crossings on representative footage before choosing a sample rate and AKS node size.</p>
+  <p class="source-links"><a href="https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview">Blob lifecycle rules</a><a href="https://www.ultralytics.com/license">Ultralytics licensing</a><a href="https://docs.ifs.com/techdocs/26r1/040_tailoring/300_extensibility/010_get_started/">IFS Cloud projections</a></p>
+  <footer class="footer">Zero-Touch Week · Timesheets implementation</footer>
+</section>
+
+<section class="page">
+  <p class="kicker">Expenses · Architecture and policy</p>
+  <h2>Receipt processing with thresholds</h2>
+  <p class="lead">An employee uploads or photographs a receipt from any merchant. The system extracts items, applies policy line by line, and prepares a claim for confirmation or review.</p>
   <figure class="diagram">
-    <svg viewBox="0 0 660 112" role="img" aria-label="RTSP decoder, sampler, detector, short-lived tracker and local SQLite outbox">
-      <g fill="#f1eaf5" stroke="#b49dc1"><rect x="9" y="17" width="118" height="65" rx="6"/><rect x="140" y="17" width="118" height="65" rx="6"/><rect x="271" y="17" width="118" height="65" rx="6"/><rect x="402" y="17" width="118" height="65" rx="6"/><rect x="533" y="17" width="118" height="65" rx="6"/></g>
-      <g fill="#603680" font-size="18" font-family="Inter, sans-serif" text-anchor="middle"><text x="133" y="55">›</text><text x="264" y="55">›</text><text x="395" y="55">›</text><text x="526" y="55">›</text></g>
-      <g fill="#2b2031" font-family="Inter, sans-serif" font-size="12" text-anchor="middle" font-weight="650"><text x="68" y="47">Decode</text><text x="199" y="47">Sample &amp; mask</text><text x="330" y="47">Detect people</text><text x="461" y="47">Track &amp; cross</text><text x="592" y="47">Durable spool</text></g>
-      <g fill="#605568" font-family="Inter, sans-serif" font-size="9.5" text-anchor="middle"><text x="68" y="63">RTSP · FFmpeg</text><text x="199" y="63">Entrance zone</text><text x="330" y="63">Benchmarked model</text><text x="461" y="63">Short-lived tracks</text><text x="592" y="63">SQLite · HTTPS</text></g>
-    </svg>
-    <figcaption>Stream decoding and sampling are distinct costs. Measure throughput across the full pipeline.</figcaption>
+    <ol class="flow" aria-label="Expense processing sequence">
+      <li><strong>Capture receipt</strong><span>React mobile UI</span></li>
+      <li><strong>Extract items</strong><span>Blob + Document Intelligence</span></li>
+      <li><strong>Apply thresholds</strong><span>Node.js policy + PostgreSQL</span></li>
+      <li><strong>Resolve claim</strong><span>Confirm or review → IFS</span></li>
+    </ol>
   </figure>
-  <h3>Crossing semantics</h3>
-  <p>Track an object for seconds within the approved field of view. Require stable observations on opposite sides of a virtual line with hysteresis. Deduplicate oscillations. Emit zone, direction, capture time and quality flags. Use a short-lived track token only inside the gateway.</p>
-  <h3>Offline delivery</h3>
-  <p>Use durable SQLite with bounded disk usage, a stable event ID and exponential backoff. Delete only after durable ingestion acknowledgment. Monitor clock offset, queue age and missing intervals. If the quota is exhausted, record a coverage incident and use the check-in path.</p>
-  <h3>Benchmark and license gate</h3>
-  <p>Compare CPU and accelerators using representative resolution, lighting, crowding, FPS, decode, detection and tracking. Measure missed/false entries and exits against labeled crossings. Review Ultralytics code and weights for AGPL-3.0 obligations and Enterprise licensing before proprietary use. The repository contains neither package nor weights.</p>
-  <div class="callout amber"><p><strong>Identity boundary.</strong> No face, gait or helmet identity, persistent re-identification, activity scoring or disciplinary decisions. A crossing can corroborate site context only.</p></div>
-  <footer class="footer">Zero-Touch Week · Edge vision</footer>
-</section>
-
-<section class="page">
-  <p class="kicker">Backend and IFS integration</p>
-  <h2>Reconcile across the ERP boundary.</h2>
-  <p class="lead">Event delivery, approval and ERP posting are separate durable states. Each has a distinct recovery path.</p>
-  <pre>{
-  "schemaVersion": 1, "eventId": "evt-cross-0101",
-  "tenantId": "demo-tenant", "siteId": "gate-a",
-  "source": "edge.entrance", "type": "presence.crossing.observed",
-  "occurredAt": "2026-11-09T07:46:02Z",
-  "processedAt": "2026-11-09T07:46:05Z",
-  "correlationId": "trace-demo-0123", "workOrderId": null,
-  "data": {"direction": "in", "quality": "two-sided-track"}
-}</pre>
-  <h3>Kafka, inbox and outbox</h3>
-  <p>Partition camera streams by tenant/site and worker-authorized streams by tenant/worker. Per-key ordering does not imply event-time order across feeds. Commit application state, deduplication key and outbox records in one PostgreSQL transaction, then commit the consumer offset. Quarantine poison records with a reason and an audited replay path.</p>
-  <h3>IFS Cloud F1 contract discovery</h3>
-  <p>Discover supported OData projections and permitted actions in the target release’s API Explorer. Confirm legal entity, worker/project codes, authorization, transaction semantics, external reference, status query and versioning with the IFS owners. The Oracle and PL/SQL business boundary remains inside F1. Ingest through a documented event mechanism and reuse approved Nexus gateways where available.</p>
-  <table><thead><tr><th>State</th><th>Condition and recovery</th></tr></thead><tbody>
-    <tr><td>Approved</td><td>Lock the revision and atomically enqueue a writeback command with a stable tenant/revision key.</td></tr>
-    <tr><td>Posting</td><td>Lease command. Retry transient failures within bounds. After an ambiguous response, resolve by external reference before sending again.</td></tr>
-    <tr><td>Posted</td><td>Persist the authoritative IFS transaction ID and acknowledgment. Reconcile against IFS records.</td></tr>
-    <tr><td>Needs reconciliation</td><td>Surface unknown outcomes and contract/validation failures. If reliable lookup is unavailable, require operator resolution.</td></tr>
+  <table><thead><tr><th scope="col">Check</th><th scope="col">Threshold or signal</th><th scope="col">Action</th></tr></thead><tbody>
+    <tr><td>OCR confidence</td><td>Proposed starting threshold of <strong>0.85</strong> for critical fields such as date, total and line amounts.</td><td>Review scores below it, missing scores or missing critical fields.</td></tr>
+    <tr><td>Work eligibility</td><td>Eligible category and confirmed work purpose.</td><td>Exclude personal items. Review unclear categories or mixed-purpose lines.</td></tr>
+    <tr><td>Price</td><td>Compare unit price with a versioned range for comparable items. Example drill range <strong>$70–$140</strong>.</td><td>Review prices outside the range and items without a comparable reference.</td></tr>
+    <tr><td>Receipt integrity</td><td>Reconcile lines, tax and discounts to the total, to the cent. Check content hash, similar transactions and source signals.</td><td>Block exact receipt duplicates. Review possible duplicates, mismatches and provenance flags.</td></tr>
+    <tr><td>Monthly limit</td><td><strong>$500 USD</strong> of eligible reimbursement per employee per calendar month. Count posted amounts and active reservations.</td><td>Reserve the eligible total only if it fits the available balance. Route over-limit claims and unverified USD amounts to review.</td></tr>
   </tbody></table>
-  <footer class="footer">Zero-Touch Week · Backend and IFS integration</footer>
+  <div class="callout"><p><strong>Worked example.</strong> A $99.00 drill and a $1.99 chocolate bar total $100.99. The drill qualifies and the chocolate is excluded. With $320 already posted or reserved, the drill reserves $99.00 and leaves $81.00 available.</p></div>
+  <p class="source-links"><a href="https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/receipt?view=doc-intel-4.0.0">Document Intelligence receipt model</a><a href="https://noptus.github.io/ifs-zero-touch-week/expenses/">Interactive expense demo</a></p>
+  <footer class="footer">Zero-Touch Week · Expenses architecture</footer>
 </section>
 
 <section class="page">
-  <p class="kicker">Reconstruction and evaluation</p>
-  <h2>Expose uncertainty before approval.</h2>
-  <p class="lead">Start with deterministic state transitions and event lineage. Model outputs can rank suggestions after evaluation.</p>
-  <table><thead><tr><th>Evidence case</th><th>Expected behavior</th></tr></thead><tbody>
-    <tr><td>Out of order or duplicate</td><td>Deduplicate by tenant/source/event ID. Order by event time plus a deterministic sequence. Recompute within the lateness window.</td></tr>
-    <tr><td>Missing end, break or overlap</td><td>Keep the interval open or contested. Surface the policy exception and let the worker correct it.</td></tr>
-    <tr><td>Skew, DST and overnight</td><td>Store UTC instants, site IANA zone and device offset estimate. Split approved totals according to tenant-local shift policy.</td></tr>
-    <tr><td>Several work orders</td><td>Keep candidate assignments and provenance. Require clarification where signals conflict. No double-counted payable minutes.</td></tr>
-    <tr><td>Retrospective status</td><td>Rebuild affected unapproved revisions. Route approved items through a superseding correction workflow.</td></tr>
+  <p class="kicker">Expenses · Developer implementation</p>
+  <h2>Evaluate, reserve and reconcile</h2>
+  <ol class="implementation">
+    <li><strong>Accept evidence and extract asynchronously.</strong> Validate the upload, hash the image and save it in a private Blob container. Submit it to the Document Intelligence prebuilt receipt model. Persist the operation ID, normalized fields, source spans and available confidence scores.</li>
+    <li><strong>Version the rules.</strong> Configure thresholds by tenant, category and currency. Calibrate confidence using redacted receipts. Store reason codes and rule versions per line. Keep original and corrected values, plus any approved exchange rate and its source.</li>
+    <li><strong>Reserve in one transaction.</strong> Lock the employee-month ledger row in PostgreSQL. After confirmation and any required review, recheck the remaining balance in integer cents, create the reservation, and write an outbox record keyed by claim revision. Repeat requests return the existing result.</li>
+    <li><strong>Post to IFS Cloud.</strong> Use a supported expense projection. Convert a reservation to posted spend only after acknowledgment. Release it on cancellation or a confirmed rejection. Reconcile timeouts by external reference before releasing or retrying.</li>
+  </ol>
+  <table><thead><tr><th scope="col">Acceptance check</th><th scope="col">Expected behavior</th></tr></thead><tbody>
+    <tr><td>Threshold boundaries</td><td>Confirm that 0.84 goes to review and 0.85 passes the confidence check. Include both price range endpoints. Allow exactly $500 posted plus reserved and hold a claim one cent above the cap.</td></tr>
+    <tr><td>Parallel confirmations</td><td>With $180 available, only one of two concurrent $99 claims can reserve funds. A repeat submission adds no second reservation.</td></tr>
+    <tr><td>Evidence and currency</td><td>Route an outlier, a similar receipt or an unresolved GBP amount to review. An AI-source marker is a review signal. Unmarked images have unverified origin.</td></tr>
   </tbody></table>
-  <h3>Candidate models</h3>
-  <p>Benchmark a state machine first. Compare interpretable logistic regression with calibrated gradient-boosted trees or random forest for nonlinear interactions. Only consider LLM extraction for permitted ambiguous text, with quoted source spans, schema validation and no direct policy or posting authority.</p>
-  <p>Use assignment, timing overlap, event sequence, planned duration, role/task type, prior approved allocations and authorized attendance where justified. Avoid unnecessary sensitive features. Freeze feature availability at draft time.</p>
-  <div class="callout"><p><strong>Evaluation.</strong> Split forward in time and hold out entire tenants/sites. Exclude corrected totals and other post-decision fields from features. Compare coverage and error at calibrated thresholds, Brier score, reliability curves and harmful error by site, role and evidence availability.</p></div>
-  <p>Use a validation set to tune abstention against the cost of wrong hours and allocations. Monitor drift, keep shadow evaluation and fall back to deterministic rules. A score is an estimate of evidence quality or likelihood, with no approval authority.</p>
-  <footer class="footer">Zero-Touch Week · Reconstruction and evaluation</footer>
-</section>
-
-<section class="page">
-  <p class="kicker">Scalability and sizing</p>
-  <h2>Size from measured throughput.</h2>
-  <p class="lead">Treat footprint, frame size, utilization, network and prices as scenario inputs. Establish decode-inclusive throughput before selecting hardware.</p>
-  <pre>frames/day = cameras × sampled_fps × active_hours × 3600
-raw GB/day = frames/day × sampled_frame_kB / 1,000,000
-edge workers/site = ceil(site_fps / (worker_fps × utilization))
-cloud workers = ceil(frames/day /
-                (worker_fps × useful_seconds × utilization))</pre>
-  <table><thead><tr><th>Example input</th><th>Illustrative result</th><th>Implication</th></tr></thead><tbody>
-    <tr><td>2 cameras, 2 fps, 10 h/day</td><td>144,000 sampled frames/day</td><td>4 fps/site while active.</td></tr>
-    <tr><td>90 kB/frame</td><td>12.96 GB/day · 2.88 Mbps live</td><td>Budget protocol overhead and backlog drain.</td></tr>
-    <tr><td>12 fps edge CPU, 70% target</td><td>1 worker/site</td><td>8.4 fps usable under the scenario.</td></tr>
-    <tr><td>120 fps cloud GPU, 3 h window, 10 min startup</td><td>1 worker · ~29 min inference</td><td>Upload and cold start add elapsed time.</td></tr>
-  </tbody></table>
-  <h3>Compute and queue strategy</h3>
-  <p>Benchmark edge CPU, local GPU and cloud CPU first. If permitted centralized batches need acceleration, request GPUs in a versioned Python Kubernetes Job. Use GPU affinity, taints/tolerations and driver validation. Drive job count from backlog using KEDA ScaledJob where appropriate and evaluate a dedicated autoscaled AKS node pool. Exercise quota exhaustion, retries, dead letters, scale-to-zero and cold-start latency.</p>
-  <p>Validate candidate Azure families against region, quota, pricing, GPU memory and measured performance. Include transfer, amortization, billed idle time and retained evidence. No quoted hardware price or benchmark is used here.</p>
-  <div class="callout"><p><strong>Sampling.</strong> With periodic frames and random phase, <code>min(1, fps × seconds visible)</code> estimates the chance of one sample. Tracking often needs several frames. Measure precision and recall for entry and exit separately.</p></div>
-  <footer class="footer">Zero-Touch Week · Scalability and sizing</footer>
-</section>
-
-<section class="page">
-  <p class="kicker">Security, privacy and tenancy</p>
-  <h2>Give every piece of evidence a purpose.</h2>
-  <p class="lead">Treat camera use as a separate decision for each customer, purpose and jurisdiction. Require a camera-free alternative.</p>
-  <table><thead><tr><th>Boundary</th><th>Control</th><th>Verification</th></tr></thead><tbody>
-    <tr><td>Gateway</td><td>Scoped identity, outbound TLS, secret rotation, signed images, restricted camera VLAN.</td><td>Revoke a device and attempt cross-site submission.</td></tr>
-    <tr><td>Application</td><td>Tenant and assignment claims, least-privilege worker/manager roles, authorized actions by revision.</td><td>Exercise cross-tenant IDs, object access and replay.</td></tr>
-    <tr><td>Data</td><td>Tenant-keyed PostgreSQL, scoped Blob access, encryption, managed keys where required, region-aligned backups.</td><td>Restore into isolation and confirm retention/deletion across versions, snapshots and soft deletes.</td></tr>
-    <tr><td>Audit</td><td>Provenance, policy/model version, reviewer decision, correction and ERP acknowledgment.</td><td>Reconstruct decisions without logging raw images or employee data in telemetry.</td></tr>
-  </tbody></table>
-  <h3>Camera activation criteria</h3>
-  <p>Document purpose, compatibility of any reuse, proportionality and lawful basis. Employee consent may be unsuitable given the power imbalance. Review applicable labor law and employee information or consultation obligations. Complete a DPIA where required and resolve outstanding risks before activation. In France, review CNIL guidance with the controller and counsel.</p>
-  <p>Use scoped badge or explicit check-in data only where authorized. Keep employee references out of camera events. Even anonymous observations can become personal data when combined with other records, so govern that join and restrict it to the minimum needed.</p>
-  <div class="callout amber"><p><strong>Data minimization.</strong> Prefer crossing metadata with short retention. Approved evidence objects have a defined expiry and access audit. No biometric identification, continuous productivity scoring, automatic disciplinary use or unexplained payroll deductions.</p></div>
-  <footer class="footer">Zero-Touch Week · Security, privacy and tenancy</footer>
-</section>
-
-<section class="page">
-  <p class="kicker">One site · 30 days</p>
-  <h2>Earn the right to expand.</h2>
-  <p class="lead">Use one customer and one site. Compare the workflow to the current process and camera-assisted reconstruction to the camera-free baseline where permitted.</p>
-  <table class="pilot-table"><thead><tr><th>Days</th><th>Delivery and test</th><th>Decision gate</th></tr></thead><tbody>
-    <tr><td>01–07</td><td>Discover IFS contracts, confirm scope, capture manual baseline, review permissions and profile hardware.</td><td>Approve cohort, comparable worker-day rules, lawful basis and evidence handling.</td></tr>
-    <tr><td>08–14</td><td>Build and replay the operational-event pipeline. Exercise offline buffering, duplicates, gaps and clock handling.</td><td>Deterministic replay and visible failure states. Vision remains conditional.</td></tr>
-    <tr><td>15–21</td><td>Shadow drafts against approved records. Run worker correction and manager review. Measure errors by shift and evidence coverage.</td><td>Production payroll stays disconnected. Review high-impact false approvals.</td></tr>
-    <tr><td>22–30</td><td>Run assisted review, test ERP acknowledgment in an approved environment and measure cost and time saved.</td><td>Approve, extend or stop based on signed thresholds and resolved privacy risks.</td></tr>
-  </tbody></table>
-  <h3>Scorecard</h3>
-  <p>Compare draft totals before worker edits with approved reportable minutes for the same worker and site-local day under the same tenant rules. A draft of 7h 50m against 8h 15m approved is 25 minutes off and meets the target. Track the share within 30 minutes, median/p90 absolute daily error, and interval-boundary error separately. Measure category accuracy, allocation match, staff time, missing signals, false and missed crossings, harmful approvals, cost and compliance gates.</p>
-  <p>Agree denominators and ground-truth labeling before shadow mode. Report missing drafts or approved references as coverage gaps. Include cameras-off, connectivity-limited and atypical shifts in the sample. Compare results by cohort with uncertainty intervals.</p>
-  <div class="callout"><p><strong>Illustrative hypotheses only.</strong> At least 90% comparable coverage, 90% of comparable days within 30 minutes and 30% lower median active entry time. Confirm the gates and sample size with the customer. Harmful postings block expansion.</p></div>
-  <footer class="footer">Zero-Touch Week · 30-day pilot</footer>
-</section>
-
-<section class="page">
-  <p class="kicker">Expenses · Azure reference architecture</p>
-  <h2>From receipt photo to claim.</h2>
-  <p class="lead">Employees buy from any shop and confirm a clean draft in one step. The $500 USD monthly limit caps eligible reimbursement per employee. Actual spend depends on approved claims.</p>
-  <figure class="diagram expense-diagram">
-    <img src="../../public/docs/expense-azure-architecture.svg" alt="Azure expense architecture. Capture, Document Intelligence extraction, Go policy and PostgreSQL allowance, then writeback or exception review.">
-  </figure>
-  <div class="columns">
-    <article class="card"><h3>Mixed receipt</h3><p>A $99.00 cordless drill is within the example $70–$140 unit range. The $1.99 chocolate bar is excluded. With $320 used or reserved, the clean claim reserves $99.00 and leaves $81.00.</p></article>
-    <article class="card"><h3>Provenance and price</h3><p>Inspect explicit AI-source markers, duplicates and independent transaction evidence. A marker or price outlier prompts review. Missing metadata leaves origin unknown.</p></article>
-  </div>
-  <h3>Working pilot and production handoff</h3>
-  <p>The demo saves receipt submissions and timesheet decisions. The Azure Bicep pilot uses Entra ID, Node.js and private PostgreSQL. The production design adds an outbox and IFS acknowledgment before finalizing reservations.</p>
-  <p>Proposed pilot gates are 70% of in-scope claims with one confirmation and no corrections or extra evidence requests, and 30% less median active employee time. <a href="https://github.com/Noptus/ifs-zero-touch-week/blob/main/docs/product/expense-requirements.md">Expense requirements and acceptance checks</a></p>
-  <footer class="footer">Zero-Touch Week · Expenses</footer>
-</section>
-
-<section class="page">
-  <p class="kicker">Risks and next steps</p>
-  <h2>Review the unresolved decisions.</h2>
-  <p class="lead">Progress through gated releases. Document the observed errors and cost before committing to a regional fleet.</p>
-  <table><thead><tr><th>Risk</th><th>Response</th></tr></thead><tbody>
-    <tr><td>Vision adds little value</td><td>Keep the camera-free workflow. Add approved entrance vision only for measured improvement that justifies its burden.</td></tr>
-    <tr><td>Acceptable total, inaccurate intervals</td><td>Measure interval boundaries and allocations separately. Apply the same tenant reporting rules to the draft and approved totals.</td></tr>
-    <tr><td>ERP outcome is uncertain</td><td>Confirm the projection and reconciliation mechanism in the target release. Block unsafe retries when outcome lookup is unavailable.</td></tr>
-    <tr><td>Tenant or regional drift</td><td>Validate model behavior and worker rights per jurisdiction. Roll out by cohort and monitor changes in evidence coverage.</td></tr>
-    <tr><td>Scaling creates cost or privacy exposure</td><td>Prefer metadata, measure demand and per-site load, and validate quota, residency, restore and deletion before expansion.</td></tr>
-  </tbody></table>
-  <h3>Before the first customer pilot</h3>
-  <p>Confirm the IFS integration owner, worker evidence and correction paths, one-site pilot sponsor, policy ownership, legal review and comparison dataset. Identify who can disable vision and pause writeback.</p>
-  <h3>Primary references</h3>
-  <ul class="refs">
-    <li><a href="https://docs.ifs.com/techdocs/26r1/040_tailoring/300_extensibility/010_get_started/">IFS Cloud · API discovery and projections</a></li>
-    <li><a href="https://docs.ifs.com/policy/APIUsageCloud.pdf">IFS Cloud · API usage policy</a></li>
-    <li><a href="https://kafka.apache.org/44/design/design/">Apache Kafka · Delivery semantics</a></li>
-    <li><a href="https://learn.microsoft.com/en-us/azure/aks/gpu-cluster">Microsoft · AKS GPU scheduling</a></li>
-    <li><a href="https://learn.microsoft.com/en-us/azure/aks/concepts-scale">Microsoft · AKS scaling</a></li>
-    <li><a href="https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-policy-delete">Microsoft · Blob lifecycle deletion</a></li>
-    <li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">EUR-Lex · GDPR Articles 5, 6 and 35</a></li>
-    <li><a href="https://www.cnil.fr/fr/la-videosurveillance-videoprotection-au-travail">CNIL · Workplace video monitoring</a></li>
-    <li><a href="https://www.ultralytics.com/license">Ultralytics · AGPL and Enterprise licensing</a></li>
-    <li><a href="https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/receipt?view=doc-intel-4.0.0">Microsoft · Receipt extraction</a></li>
-    <li><a href="https://spec.c2pa.org/specifications/specifications/2.3/explainer/_attachments/Explainer.pdf">C2PA · Content Credentials</a></li>
-    <li><a href="https://github.com/Noptus/ifs-zero-touch-week">Zero-Touch Week · Source and technical notes</a></li>
-  </ul>
-  <footer class="footer">Zero-Touch Week · Risks, next steps and references</footer>
+  <h3>Shared Azure deployment</h3>
+  <p>Define the infrastructure in Bicep. Use Entra ID for sign-in, managed identities for service access, Key Vault for secrets, and Virtual Network and Private DNS for private database connectivity. Send queue delay, inference latency, OCR exceptions and IFS acknowledgment metrics to Azure Monitor.</p>
+  <p class="source-links"><a href="https://github.com/Noptus/ifs-zero-touch-week">Source repository</a></p>
+  <footer class="footer">Zero-Touch Week · Expenses implementation</footer>
 </section>
 </body>
 </html>

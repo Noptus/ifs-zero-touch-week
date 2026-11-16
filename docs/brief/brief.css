@@ -17,7 +17,7 @@ li + li { margin-top: 1mm; }
 .kicker { font: 650 8.5pt/1.4 Inter, sans-serif; text-transform: uppercase; letter-spacing: .17em; color: #66359a; }
 .lead { color: #5f5466; font-size: 11.5pt; max-width: 160mm; margin-bottom: 5mm; }
 .footer { position: absolute; left: 17mm; right: 17mm; bottom: 10mm; display: flex; justify-content: space-between; border-top: .3mm solid #d1c7d6; color: #615568; padding-top: 2.7mm; font-size: 8pt; }
-.footer::after { content: counter(page-number, decimal-leading-zero) " / 11"; font-weight: 650; }
+.footer::after { content: counter(page-number, decimal-leading-zero) " / 05"; font-weight: 650; }
 .cover { color: #f3eef4; background: #110e15; }
 .cover .kicker, .cover em { color: #73e7b0; }
 .cover h1 { font-size: 68pt; font-weight: 400; line-height: .89; margin: 14mm 0 6mm; }
@@ -25,30 +25,33 @@ li + li { margin-top: 1mm; }
 .cover .subtitle { font: 600 18pt/1.2 Space, sans-serif; letter-spacing: -.025em; }
 .cover .lead { color: #cfc4d4; max-width: 134mm; }
 .cover .footer { border-color: #584962; color: #cbbdd1; }
-.cover svg { width: 100%; height: auto; margin-top: 1.5mm; display: block; }
-.cover-links { display: flex; justify-content: space-between; gap: 3mm; border-top: .3mm solid #584962; margin-top: 4mm; padding-top: 3mm; color: #e0d6e4; font-size: 8.5pt; }
-.cover-links a { color: #86e6b7; }
 .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
 .card { border: .3mm solid #d9cce0; border-radius: 2mm; padding: 3.5mm; background: #fff; break-inside: avoid; }
 .card h3 { margin: 0 0 1.5mm; font-size: 13pt; }
 .card p:last-child, .callout p:last-child { margin-bottom: 0; }
 .callout { border-left: 1mm solid #774596; background: #f2eaf7; padding: 3mm 4mm; margin: 4mm 0; break-inside: avoid; }
-.callout.amber { border-color: #ac6e39; background: #faf0e5; }
 .diagram { margin: 4mm 0; padding: 3mm; border: .3mm solid #d9cce0; border-radius: 2mm; background: white; break-inside: avoid; }
-.diagram svg { display: block; width: 100%; }
 .diagram figcaption { color: #5f5466; font-size: 8.5pt; margin-top: 2mm; }
 table { border-collapse: collapse; width: 100%; margin: 3mm 0; font-size: 9.1pt; }
 th, td { padding: 2.1mm 2.7mm; border-bottom: .25mm solid #ded4e3; vertical-align: top; text-align: left; }
 th { background: #33273c; color: white; font-weight: 650; }
 tbody tr:nth-child(odd) { background: #f1edf4; }
 td:first-child { font-weight: 650; }
-code, pre { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: 8.5pt; }
-pre { margin: 3mm 0; padding: 3mm; background: #221b29; color: #f2edf4; border-radius: 1.5mm; white-space: pre-wrap; overflow-wrap: anywhere; break-inside: avoid; }
-.refs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm 4mm; margin: 2mm 0; padding: 0; list-style: none; font-size: 8.7pt; }
-.refs li { margin: 0; }
 @media screen { body { background: #eee8f1; } .page { margin-inline: auto; } }
 
-.pilot-table td:first-child { min-width: 16mm; white-space: nowrap; }
 
-.expense-diagram { padding: 0; overflow: hidden; }
-.expense-diagram img { width: 100%; display: block; }
+.cover-workflows { margin-top: 13mm; gap: 5mm; }
+.cover-workflows .card { display: flex; flex-direction: column; border-color: #584962; background: #211a28; padding: 5mm; }
+.cover-workflows .card h3 { color: #f3eef4; font-size: 17pt; margin-bottom: 2mm; }
+.cover-workflows .card p { color: #ded1e3; margin-bottom: 4mm; }
+.cover-workflows .card a { color: #86e6b7; font-size: 9.5pt; font-weight: 650; margin-top: auto; }
+.cover-note { border-top: .3mm solid #584962; color: #cbbdd1; font-size: 9pt; margin-top: 6mm; padding-top: 3mm; }
+.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3.5mm; list-style: none; padding: 0; margin: 0; }
+.flow li { position: relative; display: grid; align-content: start; gap: .7mm; margin: 0; padding: 2.5mm; border: .25mm solid #d9cce0; border-radius: 1.5mm; background: #f5eff8; font-size: 8.5pt; }
+.flow li + li::before { content: '›'; position: absolute; left: -3.4mm; top: 50%; width: 3.3mm; text-align: center; transform: translateY(-50%); font-size: 14pt; color: #66359a; }
+.flow span { color: #5f5466; }
+.implementation { padding-left: 5.5mm; margin: 4mm 0 5mm; }
+.implementation li { padding-left: 1.5mm; }
+.implementation li + li { margin-top: 2mm; }
+.implementation li::marker { color: #66359a; font-weight: 650; }
+.source-links { display: flex; flex-wrap: wrap; gap: 1mm 4mm; font-size: 8.7pt; margin-top: 3mm; }

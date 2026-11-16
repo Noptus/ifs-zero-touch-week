@@ -39,7 +39,7 @@ npm run build
 npm run test:browser
 ```
 
-On a fresh Linux runner use `npx playwright install --with-deps chromium`. The PDF is generated from [HTML and print CSS](docs/brief/) and copied from `public/docs/` into the production site. Actions regenerates it and checks the eleven-page count before deployment. Chromium PDF metadata can vary by build.
+On a fresh Linux runner use `npx playwright install --with-deps chromium`. The PDF is generated from [HTML and print CSS](docs/brief/) and copied from `public/docs/` into the production site. Actions regenerates it and checks the five-page count before deployment. Chromium PDF metadata can vary by build.
 
 ## Design
 
@@ -64,7 +64,7 @@ On a fresh Linux runner use `npx playwright install --with-deps chromium`. The P
 
 ## Scope and limitations
 
-The hosted GitHub Pages showcase has working browser-local receipt OCR, claim review, and saved timesheet approval with CSV export. Neither edition pays claims or writes to IFS. The architecture brief separates the working pilot from the planned enterprise integrations.
+The hosted GitHub Pages showcase has working browser-local receipt OCR, claim review, and saved timesheet approval with CSV export. Neither edition pays claims or writes to IFS. The architecture brief describes cloud camera processing for timesheets, threshold checks for expenses, and implementation steps for both.
 
 Capacity presets are illustrative assumptions in USD. They are editable and contain no measured throughput, production customer footprint, region-specific quota or Azure price quote.
 
